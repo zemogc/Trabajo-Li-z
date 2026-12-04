@@ -54,7 +54,7 @@ public static class ReceiptFormatter
 
         output.Add(separator);
         output.Add(Columns("TOTAL", sale.Total.ToString("N2", culture), width));
-        output.Add(Columns("Medio de pago", sale.PaymentMethodName, width));
+        output.AddRange(LabeledValue("Medio de pago", sale.PaymentMethodName, width));
         output.Add(Columns("Artículos", lines.Sum(l => l.Quantity).ToString("N0", culture), width));
         output.Add(separator);
 
@@ -90,6 +90,20 @@ public static class ReceiptFormatter
         }
 
         return left + new string(' ', width - left.Length - right.Length) + right;
+    }
+
+    /// <summary>
+    /// Like <see cref="Columns(string, string, int)"/>, but a value that leaves no room for the label
+    /// (a payment method name can be longer than the line) goes below it, wrapped and right-aligned.
+    /// </summary>
+    private static IEnumerable<string> LabeledValue(string label, string value, int width)
+    {
+        if (width - value.Length - 1 > 1)
+        {
+            return [Columns(label, value, width)];
+        }
+
+        return Wrap(label, width).Concat(Wrap(value, width).Select(line => line.PadLeft(width)));
     }
 
     /// <summary>Breaks text on spaces so no line exceeds the width; long words are split.</summary>

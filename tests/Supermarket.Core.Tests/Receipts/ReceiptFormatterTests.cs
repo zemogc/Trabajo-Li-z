@@ -77,6 +77,21 @@ public class ReceiptFormatterTests
     }
 
     [Fact]
+    public void A_payment_method_name_wider_than_the_receipt_is_wrapped()
+    {
+        // Payment method names may have up to 50 characters, more than an 80 mm receipt line.
+        var sale = CreateSale();
+        sale.PaymentMethodName = "Transferencia bancaria con código QR del comercio";
+
+        var receipt = ReceiptFormatter.Format(sale, Lines, Store, Colombia);
+
+        Assert.All(receipt, line => Assert.True(line.Length <= ReceiptFormatter.DefaultWidth, $"'{line}' is too long"));
+        var index = receipt.ToList().IndexOf("Medio de pago");
+        Assert.True(index >= 0, "The label keeps its own line");
+        Assert.Equal(sale.PaymentMethodName, string.Join(' ', receipt.Skip(index + 1).Take(2).Select(l => l.Trim())));
+    }
+
+    [Fact]
     public void Too_narrow_widths_are_rejected() =>
         Assert.Throws<ArgumentOutOfRangeException>(() => ReceiptFormatter.Format(CreateSale(), Lines, Store, Colombia, width: 10));
 }
