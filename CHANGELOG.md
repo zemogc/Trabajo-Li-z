@@ -4,6 +4,12 @@ Todos los cambios relevantes del proyecto se documentan en este archivo.
 
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
+## [Sin publicar]
+
+### Corregido
+
+- El recibo ya no falla con un medio de pago de más de 40 caracteres (el nombre admite 50): el valor pasa a la línea siguiente, alineado a la derecha.
+
 ## [1.1.1] - 2026-10-23
 
 ### Corregido
@@ -42,6 +48,7 @@ Primera versión publicada. Reemplaza por completo el proyecto universitario ori
 - 159 pruebas: unitarias, de renderizado de pantallas e integración contra SQL Server 2022 con Testcontainers.
 - `build.ps1` para verificar en local (formato, build, pruebas y cobertura) y `publish.ps1` para generar el paquete.
 
+[Sin publicar]: https://github.com/zemogc/Trabajo-Li-z/compare/v1.1.1...HEAD
 [1.1.1]: https://github.com/zemogc/Trabajo-Li-z/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/zemogc/Trabajo-Li-z/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/zemogc/Trabajo-Li-z/releases/tag/v1.0.0
