@@ -92,6 +92,21 @@ public class ReceiptFormatterTests
     }
 
     [Fact]
+    public void A_payment_method_name_that_does_not_fit_beside_the_label_goes_below_it()
+    {
+        // Fits on a line by itself, but not next to "Medio de pago": the label must not be cut.
+        var sale = CreateSale();
+        sale.PaymentMethodName = "Transferencia bancaria Bancolombia";
+
+        var receipt = ReceiptFormatter.Format(sale, Lines, Store, Colombia).ToList();
+
+        Assert.All(receipt, line => Assert.True(line.Length <= ReceiptFormatter.DefaultWidth, $"'{line}' is too long"));
+        var index = receipt.IndexOf("Medio de pago");
+        Assert.True(index >= 0, "The label is shown whole on its own line");
+        Assert.Equal(sale.PaymentMethodName.PadLeft(ReceiptFormatter.DefaultWidth), receipt[index + 1]);
+    }
+
+    [Fact]
     public void Too_narrow_widths_are_rejected() =>
         Assert.Throws<ArgumentOutOfRangeException>(() => ReceiptFormatter.Format(CreateSale(), Lines, Store, Colombia, width: 10));
 }

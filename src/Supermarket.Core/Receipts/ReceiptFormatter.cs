@@ -93,12 +93,13 @@ public static class ReceiptFormatter
     }
 
     /// <summary>
-    /// Like <see cref="Columns(string, string, int)"/>, but a value that leaves no room for the label
-    /// (a payment method name can be longer than the line) goes below it, wrapped and right-aligned.
+    /// Like <see cref="Columns(string, string, int)"/>, but a value that does not fit beside the whole label
+    /// (a payment method name can be longer than the line) goes below it, wrapped and right-aligned,
+    /// so the label is never cut.
     /// </summary>
     private static IEnumerable<string> LabeledValue(string label, string value, int width)
     {
-        if (width - value.Length - 1 > 1)
+        if (label.Length + 1 + value.Length <= width)
         {
             return [Columns(label, value, width)];
         }
