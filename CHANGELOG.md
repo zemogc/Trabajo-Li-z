@@ -9,6 +9,7 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y e
 ### Corregido
 
 - El recibo ya no falla con un medio de pago de más de 40 caracteres (el nombre admite 50): el valor pasa a la línea siguiente, alineado a la derecha.
+- La etiqueta «Medio de pago» ya no sale recortada («Medio de p…») con un nombre de 27 a 37 caracteres, que cabía en la línea pero no junto a ella: el nombre pasa a la línea siguiente.
 
 ## [1.1.1] - 2026-10-23
 
