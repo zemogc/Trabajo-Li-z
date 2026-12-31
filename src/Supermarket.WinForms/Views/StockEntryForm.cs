@@ -293,7 +293,9 @@ internal sealed class StockEntryForm : Form, IStockEntryView
     private void BuildSidebar()
     {
         _history.Columns.Add(Ui.Column(nameof(StockEntry.Id), "N.º", minimumWidth: 40, fitContent: true));
-        _history.Columns.Add(Ui.Column(nameof(StockEntry.CreatedAtLocal), "Fecha", format: "dd/MM HH:mm", minimumWidth: 40, fitContent: true));
+        // Con el año: las últimas entradas de mercancía pueden ser de hace meses, y «15/01» sin año era ambiguo
+        // en cuanto la lista cruza un cambio de año (las ventas recientes sí son de los últimos días y lo omiten).
+        _history.Columns.Add(Ui.Column(nameof(StockEntry.CreatedAtLocal), "Fecha", format: "dd/MM/yyyy HH:mm", minimumWidth: 40, fitContent: true));
         _history.Columns.Add(Ui.Column(nameof(StockEntry.ProviderName), "Proveedor", fillWeight: 30, minimumWidth: 100));
         _history.Columns.Add(Ui.Column(nameof(StockEntry.TotalCost), "Costo", format: "N2", alignRight: true, minimumWidth: 40, fitContent: true));
         _history.SelectionChanged += (_, _) =>
